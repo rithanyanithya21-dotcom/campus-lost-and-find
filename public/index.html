@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoundIt Campus — Verified Student Lost & Found</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #FAF9F6;
+      --bg-sand: #F2EFE9;
+      --card-white: #FFFFFF;
+      --emerald-deep: #1B4332;
+      --emerald-mid: #2D6A4F;
+      --gold-accent: #B45309;
+      --gold-soft: #FEF3C7;
+      --ink-dark: #1C1917;
+      --ink-muted: #57534E;
+      --border-subtle: #E7E5E4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+    /* LOGIN SCREEN */
+    #auth-screen {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 100vh;
+    }
+    .hero-pane {
+      background: linear-gradient(155deg, #1B4332 0%, #102A20 100%);
+      color: #FAF9F6;
+      padding: 4rem 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .campus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .hero-pane h1 {
+      font-size: 3.1rem;
+      line-height: 1.15;
+      margin: 1.5rem 0 1.2rem;
+    }
+    .hero-pane p {
+      color: #D6D3D1;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 490px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .trust-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .trust-item strong { display: block; color: #FDE68A; margin-bottom: 0.25rem; }
+
+    .login-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      background: var(--bg-alabaster);
+    }
+    .auth-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px -20px rgba(28, 25, 23, 0.12);
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-sand);
+      padding: 0.3rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 0.55rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+    .auth-tab.active {
+      background: var(--card-white);
+      color: var(--emerald-deep);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--ink-dark);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #FFFEFC;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-mid);
+    }
+    .btn {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--emerald-deep); color: #FFF; }
+    .btn-primary:hover { background: var(--emerald-mid); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-dark);
+      margin-top: 0.75rem;
+    }
+    .btn-outline:hover { background: var(--bg-sand); }
+    .btn-sm { padding: 0.55rem 0.9rem; font-size: 0.85rem; width: auto; }
+    .error-msg {
+      color: #B91C1C;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    .inline-error {
+      display: block;
+      color: #B91C1C;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+    }
+
+    /* DASHBOARD */
+    #app-screen { display: none; }
+    header.topbar {
+      background: var(--card-white);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-size: 1.5rem; font-weight: 700; color: var(--emerald-deep); }
+    .brand span { color: var(--gold-accent); }
+    .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .nav-btn.active { background: var(--bg-sand); color: var(--emerald-deep); }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .container { max-width: 1180px; margin: 2rem auto; padding: 0 2rem; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      background: var(--card-white);
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.8rem;
+    }
+    .filter-bar input { flex: 2; min-width: 220px; }
+    .filter-bar select { flex: 1; min-width: 160px; }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.4rem;
+    }
+    .stats-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--emerald-deep);
+      color: #fff;
+      padding: 1.15rem 1.4rem;
+      border-radius: 14px;
+      margin-bottom: 1.2rem;
+    }
+    .stats-banner p { color: #D6D3D1; font-size: 0.88rem; }
+    .stats-numbers { display: flex; gap: 1.5rem; }
+    .stats-numbers strong { color: #FDE68A; font-size: 1.25rem; margin-right: 0.3rem; }
+    .item-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .item-card:hover { transform: translateY(-2px); }
+    .item-card-content { padding: 1.25rem; }
+    .item-photo {
+      min-height: 132px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #F2EFE9, #E7E5E4);
+      color: var(--emerald-deep);
+      font-size: 2.4rem;
+    }
+    .item-actions { padding: 0 1.25rem 1.25rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge-found { background: #ECFDF5; color: #065F46; }
+    .badge-lost { background: var(--gold-soft); color: var(--gold-accent); }
+    .badge-reunited { background: #E7E5E4; color: #44403C; }
+    .badge-pending { background: #FEF3C7; color: #92400E; }
+    .badge-resolved { background: #E7E5E4; color: #44403C; }
+    .badge-category { background: #EFF6FF; color: #1D4ED8; }
+    .item-card h3 { font-size: 1.25rem; margin: 0.75rem 0 0.4rem; }
+    .meta { font-size: 0.83rem; color: var(--ink-muted); margin-bottom: 0.8rem; }
+    .desc { font-size: 0.92rem; color: var(--ink-dark); line-height: 1.5; margin-bottom: 1.2rem; }
+    .safe-dropoff-label {
+      display: block;
+      color: var(--emerald-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+    }
+    .suggestions {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 0.9rem;
+      padding-top: 0.8rem;
+    }
+    .suggestions h4 { color: var(--emerald-deep); margin-bottom: 0.45rem; }
+    .suggestion {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      padding: 0.35rem 0;
+    }
+    .inline-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .checkbox-row { display: flex; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.8rem; }
+    .checkbox-row input { width: auto; margin-top: 0.2rem; }
+    .claim-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 0.8rem 0;
+    }
+    .claim-card p { margin: 0.35rem 0; line-height: 1.45; }
+
+    .panel-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .match-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--emerald-deep);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--card-white);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 2rem;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--ink-muted);
+    }
+    .chat-box {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem;
+      height: 210px;
+      overflow-y: auto;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .msg {
+      background: var(--card-white);
+      border: 1px solid var(--border-subtle);
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .msg strong { color: var(--emerald-deep); font-size: 0.8rem; display: block; margin-bottom: 2px; }
+    .reunite-box {
+      background: var(--bg-sand);
+      padding: 0.9rem;
+      border-radius: 10px;
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      #auth-screen { grid-template-columns: 1fr; }
+      .hero-pane { padding: 2.5rem 2rem; }
+      header.topbar { padding: 1rem; flex-wrap: wrap; gap: 0.8rem; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 1rem; margin: 1rem auto; }
+      .items-grid { grid-template-columns: 1fr; }
+      .filter-bar input, .filter-bar select { min-width: 100%; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .stats-numbers { width: 100%; justify-content: space-between; }
+      .nav-links { width: 100%; }
+      .nav-btn { padding: 0.5rem 0.65rem; }
+      .user-chip { margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: CAMPUS LOGIN / REGISTER GATE -->
+  <section id="auth-screen">
+    <div class="hero-pane">
+      <div>
+        <div class="campus-pill">Campus-Verified Access Only</div>
+        <h1>Lost something on campus? Let’s bring it home.</h1>
+        <p>A private, student-verified Lost &amp; Found portal built exclusively for our campus community—featuring ownership verification prompts, smart match alerts, and safe campus desk handoffs.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>Student Verified</strong>
+          Restricted strictly to valid college IDs and campus emails.
+        </div>
+        <div class="trust-item">
+          <strong>Proof of Ownership</strong>
+          Hidden verification questions prevent false claims.
+        </div>
+        <div class="trust-item">
+          <strong>Safe Desk Handoffs</strong>
+          Masked in-app chat with 4-digit Reunion Codes.
+        </div>
+      </div>
+    </div>
+
+    <div class="login-pane">
+      <div class="auth-card">
+        <div class="brand serif" style="margin-bottom: 1.2rem;">FoundIt <span>Campus</span></div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Campus Log In</button>
+          <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Create Account</button>
+        </div>
+
+        <div id="auth-error" class="error-msg"></div>
+
+        <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group" id="name-group" style="display: none;">
+            <label>Full Name</label>
+            <input type="text" id="auth-name" placeholder="e.g., Riya Verma" />
+          </div>
+          <div class="form-group">
+            <label>College Email or Roll Number</label>
+            <input type="text" id="auth-identifier" placeholder="24cs102@college.edu or 24CS102" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="auth-password" placeholder="Enter your password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" id="auth-submit-btn">Log In to Campus Portal</button>
+        </form>
+
+        <button type="button" class="btn btn-outline" onclick="demoLogin()">One-Click Demo Student Login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: CAMPUS PORTAL WORKSPACE -->
+  <section id="app-screen">
+    <header class="topbar">
+      <div class="brand serif">FoundIt <span>Campus</span></div>
+      <nav class="nav-links">
+        <button class="nav-btn active" id="nav-feed" onclick="switchView('feed')">Campus Feed</button>
+        <button class="nav-btn" id="nav-report" onclick="switchView('report')">+ Report Item</button>
+        <button class="nav-btn" id="nav-posts" onclick="switchView('posts')">My Posts</button>
+        <button class="nav-btn" id="nav-claims" onclick="switchView('claims')">My Claims</button>
+        <button class="nav-btn" id="nav-matches" onclick="switchView('matches')">Smart Match Radar</button>
+      </nav>
+      <div class="user-chip">
+        <span id="user-display">Student</span>
+        <button class="btn btn-outline btn-sm" style="margin:0;" onclick="logout()">Log Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="stats-banner" aria-live="polite">
+        <div>
+          <strong>Campus item tracker</strong>
+          <p>Find it, verify ownership, and reunite safely.</p>
+        </div>
+        <div class="stats-numbers">
+          <span><strong id="active-count">0</strong> Active</span>
+          <span><strong id="returned-count">0</strong> Returned</span>
+        </div>
+      </section>
+      <!-- VIEW 1: LIVE CAMPUS FEED -->
+      <div id="view-feed">
+        <div class="filter-bar">
+          <input type="text" id="filter-search" placeholder="Search keys, chargers, bottles, ID cards..." oninput="loadItems()" />
+          <select id="filter-type" onchange="loadItems()">
+            <option value="ALL">All Reports (Lost &amp; Found)</option>
+            <option value="FOUND">Found Items Only</option>
+            <option value="LOST">Lost Items Only</option>
+          </select>
+          <select id="filter-category" onchange="loadItems()">
+            <option value="ALL">All Categories</option>
+            <option>Electronics</option><option>ID/Cards</option><option>Books</option>
+            <option>Keys</option><option>Accessories</option><option>Other</option>
+          </select>
+          <select id="filter-status" onchange="loadItems()">
+            <option value="ALL">All Statuses</option>
+            <option value="OPEN">Open</option>
+            <option value="CLAIM_PENDING">Claim Pending</option>
+            <option value="RESOLVED">Resolved</option>
+          </select>
+          <select id="filter-zone" onchange="loadItems()">
+            <option value="ALL">All Campus Zones</option>
+            <option>Library</option><option>Main Canteen</option><option>Lab Block</option>
+            <option>Hostel</option><option>Auditorium</option><option>Other Campus Area</option>
+          </select>
+        </div>
+
+        <div id="items-grid" class="items-grid"></div>
+      </div>
+
+      <div id="view-posts" style="display: none;">
+        <div style="margin-bottom: 1.2rem;"><h2>My Posts</h2><p class="meta">Review claim details and resolve your reports.</p></div>
+        <div id="my-posts-grid" class="items-grid"></div>
+      </div>
+
+      <div id="view-claims" style="display: none;">
+        <div style="margin-bottom: 1.2rem;"><h2>My Claims</h2><p class="meta">Your contact details are only shared after the poster approves your claim.</p></div>
+        <div id="my-claims-list"></div>
+      </div>
+
+      <!-- VIEW 2: REPORT LOST / FOUND FORM -->
+      <div id="view-report" style="display: none;">
+        <div class="panel-box">
+          <h2 style="margin-bottom: 0.4rem;">Post a Campus Report</h2>
+          <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Your report is visible only to verified students on campus.
+          </p>
+
+          <form onsubmit="submitReport(event)">
+            <div class="form-group">
+              <label>Report Type</label>
+              <select id="rep-type" onchange="toggleSecretField()">
+                <option value="FOUND">I Found Something on Campus</option>
+                <option value="LOST">I Lost Something on Campus</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Item Title</label>
+              <input type="text" id="rep-title" placeholder="e.g., Black Scientific Calculator (Casio fx-991EX)" required />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="rep-category">
+                <option value="Electronics">Electronics</option>
+                <option value="ID/Cards">ID/Cards</option>
+                <option value="Books">Books</option>
+                <option value="Keys">Keys</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Campus Building / Zone</label>
+              <select id="rep-zone">
+                <option>Library</option><option>Main Canteen</option><option>Lab Block</option>
+                <option>Hostel</option><option>Auditorium</option><option>Other Campus Area</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="rep-date" required />
+              </div>
+              <div class="form-group">
+                <label>Approximate Time</label>
+                <input type="time" id="rep-time" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Description &amp; Landmark Details</label>
+              <textarea id="rep-desc" rows="3" placeholder="Mention color, approximate time, and exact spot..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Student Contact Email (private until claim approval)</label>
+              <input type="email" id="rep-contact" placeholder="you@college.edu" required />
+            </div>
+            <div class="form-group" id="secret-q-group">
+              <label>Secret Verification Question (required for Found items)</label>
+              <input type="text" id="rep-secret-q" placeholder="e.g., What is the wallpaper or sticker?" />
+            </div>
+            <div id="dropoff-choice" style="display: none;">
+              <label class="checkbox-row">
+                <input type="checkbox" id="rep-safe-dropoff" onchange="toggleDropoffField()" />
+                <span>Left at Campus Security / Reception Desk</span>
+              </label>
+              <div class="form-group" id="dropoff-location-group" style="display: none;">
+                <label>Exact desk location</label>
+                <input type="text" id="rep-dropoff-location" placeholder="e.g., East Gate Security cabin" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Publish to Campus Feed</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- VIEW 3: SMART MATCH RADAR -->
+      <div id="view-matches" style="display: none;">
+        <div style="margin-bottom: 1.5rem;">
+          <h2>Smart Match Radar</h2>
+          <p style="color: var(--ink-muted); font-size: 0.92rem;">
+            Automatically pairs campus Lost reports with Found items by category, building zone, and keywords.
+          </p>
+        </div>
+        <div id="matches-list"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- MODAL: OWNERSHIP VERIFICATION & IN-APP CAMPUS CHAT -->
+  <div class="modal-backdrop" id="claim-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Verify &amp; Claim Item</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <p id="modal-subtitle" style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem;"></p>
+
+      <!-- Step 1: Verification Form -->
+      <div id="verify-step">
+        <div class="form-group">
+          <label id="secret-question-label">Finder's Ownership Question</label>
+          <input type="text" id="claim-answer" placeholder="Type your proof of ownership..." required />
+        </div>
+        <div class="form-group">
+          <label>Preferred Safe Campus Handover Desk</label>
+          <select id="claim-spot" onchange="toggleClaimLocation()">
+            <option value="Main Library Helpdesk">Main Library Helpdesk</option>
+            <option value="Campus Security / Reception Desk">Campus Security / Reception Desk</option>
+            <option value="Student Affairs Desk">Student Affairs Desk</option>
+            <option value="Main Canteen Reception">Main Canteen Reception</option>
+          </select>
+        </div>
+        <div class="form-group" id="claim-location-group" style="display: none;">
+          <label>Exact Security / Reception desk location</label>
+          <input type="text" id="claim-location" placeholder="e.g., East Gate Security cabin" />
+        </div>
+        <div class="form-group">
+          <label>Your contact email (shared only after approval)</label>
+          <input type="email" id="claim-contact" placeholder="you@college.edu" required />
+        </div>
+        <button class="btn btn-primary" onclick="submitClaim()">Submit Claim for Review</button>
+      </div>
+
+      <!-- Step 2: Masked Chat & 4-Digit Reunion Code -->
+      <div id="chat-step" style="display: none;">
+        <div style="font-size: 0.82rem; background: #ECFDF5; color: #065F46; padding: 0.55rem 0.8rem; border-radius: 8px;">
+          Claim submitted for poster review. Contact emails remain private until approval.
+        </div>
+        <div class="chat-box" id="chat-messages"></div>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="chat-input" placeholder="Coordinate pickup time at campus desk..." />
+          <button class="btn btn-primary btn-sm" onclick="sendMessage()">Send</button>
+        </div>
+
+        <p id="claim-status-hint" style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.4rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="review-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="review-title">Review Claims</h3>
+        <button class="close-btn" onclick="closeReviewModal()">&times;</button>
+      </div>
+      <div id="review-claims-list"></div>
+    </div>
+  </div>
+
+  <script>
+    let authMode = 'login';
+    let token = localStorage.getItem('foundit_token') || '';
+    let currentUser = JSON.parse(localStorage.getItem('foundit_user') || 'null');
+    let activeItem = null;
+    let activeClaimId = null;
+    let feedRequest = 0;
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, (character) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    async function api(url, options) {
+      const requestOptions = options || {};
+      const headers = Object.assign({
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }, requestOptions.headers || {});
+      const response = await fetch(url, Object.assign({}, requestOptions, { headers }));
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 401 || (response.status === 403 && /Invalid or expired/.test(data.error || ''))) {
+        logout();
+        throw new Error('Your campus session has expired. Please log in again.');
+      }
+      if (!response.ok) throw new Error(data.error || 'The request could not be completed.');
+      return data;
+    }
+
+    if (token && currentUser) showApp();
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-register').classList.toggle('active', mode === 'register');
+      document.getElementById('name-group').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'Log In to Campus Portal' : 'Create Verified Campus Account';
+      document.getElementById('auth-error').style.display = 'none';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-name').value;
+      const identifier = document.getElementById('auth-identifier').value;
+      const password = document.getElementById('auth-password').value;
+      const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, identifier, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Authentication failed');
+
+        token = data.token;
+        currentUser = data.user;
+        localStorage.setItem('foundit_token', token);
+        localStorage.setItem('foundit_user', JSON.stringify(currentUser));
+        showApp();
+      } catch (err) {
+        const errBox = document.getElementById('auth-error');
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      }
+    }
+
+    function demoLogin() {
+      document.getElementById('auth-identifier').value = '24cs102@college.edu';
+      document.getElementById('auth-password').value = 'campus123';
+      switchAuthMode('login');
+      document.getElementById('auth-form').dispatchEvent(new Event('submit'));
+    }
+
+    function logout() {
+      localStorage.removeItem('foundit_token');
+      localStorage.removeItem('foundit_user');
+      token = '';
+      currentUser = null;
+      document.getElementById('app-screen').style.display = 'none';
+      document.getElementById('auth-screen').style.display = 'grid';
+    }
+
+    function showApp() {
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('app-screen').style.display = 'block';
+      document.getElementById('user-display').textContent = `${currentUser.name} (${currentUser.identifier})`;
+      if (currentUser.identifier.includes('@')) {
+        document.getElementById('rep-contact').value = currentUser.identifier;
+      }
+      document.getElementById('rep-date').value = new Date().toISOString().slice(0, 10);
+      toggleSecretField();
+      toggleDropoffField();
+      loadStats();
+      loadItems();
+    }
+
+    function switchView(view) {
+      ['feed', 'report', 'posts', 'claims', 'matches'].forEach((v) => {
+        document.getElementById(`view-${v}`).style.display = v === view ? 'block' : 'none';
+        document.getElementById(`nav-${v}`).classList.toggle('active', v === view);
+      });
+      if (view === 'feed') loadItems();
+      if (view === 'posts') loadMyPosts();
+      if (view === 'claims') loadMyClaims();
+      if (view === 'matches') loadMatches();
+    }
+
+    function toggleSecretField() {
+      const type = document.getElementById('rep-type').value;
+      document.getElementById('secret-q-group').style.display = type === 'FOUND' ? 'block' : 'none';
+      document.getElementById('rep-secret-q').required = type === 'FOUND';
+      document.getElementById('dropoff-choice').style.display = type === 'FOUND' ? 'block' : 'none';
+      if (type !== 'FOUND') {
+        document.getElementById('rep-safe-dropoff').checked = false;
+        toggleDropoffField();
+      }
+    }
+
+    function toggleDropoffField() {
+      const enabled = document.getElementById('rep-type').value === 'FOUND'
+        && document.getElementById('rep-safe-dropoff').checked;
+      document.getElementById('dropoff-location-group').style.display = enabled ? 'block' : 'none';
+      document.getElementById('rep-dropoff-location').required = enabled;
+    }
+
+    function toggleClaimLocation() {
+      const enabled = document.getElementById('claim-spot').value === 'Campus Security / Reception Desk';
+      document.getElementById('claim-location-group').style.display = enabled ? 'block' : 'none';
+      document.getElementById('claim-location').required = enabled;
+    }
+
+    function statusText(status) {
+      return ({ OPEN: 'Open', CLAIM_PENDING: 'Claim Pending', RESOLVED: 'Resolved' })[status] || status;
+    }
+
+    function statusClass(status) {
+      return ({ OPEN: 'badge-found', CLAIM_PENDING: 'badge-pending', RESOLVED: 'badge-resolved' })[status] || 'badge-reunited';
+    }
+
+    function dateLabel(item) {
+      const rawDate = item.item_date || (item.created_at || '').slice(0, 10);
+      if (!rawDate) return 'Date not provided';
+      const parsed = new Date(`${rawDate}T00:00:00`);
+      const date = Number.isNaN(parsed.getTime()) ? rawDate : parsed.toLocaleDateString();
+      return `${date}${item.item_time ? ` · ${escapeHtml(item.item_time)}` : ''}`;
+    }
+
+    function itemCard(item, suggestions) {
+      const isOwn = item.poster_id === currentUser.id;
+      const button = item.status === 'OPEN' && !isOwn
+        ? `<button class="btn btn-primary" onclick="openClaimById(${Number(item.id)})">Claim Item</button>`
+        : `<button class="btn btn-outline" disabled>${isOwn ? 'Your post' : statusText(item.status)}</button>`;
+      const suggestionHtml = suggestions && suggestions.length
+        ? `<section class="suggestions"><h4>Possible found matches</h4>
+            ${suggestions.slice(0, 3).map((match) => `
+              <div class="suggestion">
+                <span>${escapeHtml(match.foundItem.title)} · ${escapeHtml(match.foundItem.zone)}</span>
+                <button class="btn btn-outline btn-sm" onclick="openClaimById(${Number(match.foundItem.id)})">View</button>
+              </div>`).join('')}
+          </section>`
+        : '';
+      return `
+        <article class="item-card">
+          <div class="item-photo" aria-hidden="true">${item.type === 'FOUND' ? '🔎' : '🧭'}</div>
+          <div class="item-card-content">
+            <span class="badge ${item.type === 'FOUND' ? 'badge-found' : 'badge-lost'}">${item.type === 'FOUND' ? 'Found' : 'Lost'}</span>
+            <span class="badge badge-category">${escapeHtml(item.category)}</span>
+            <span class="badge ${statusClass(item.status)}">${escapeHtml(statusText(item.status))}</span>
+            <h3>${escapeHtml(item.title)}</h3>
+            <div class="meta">${escapeHtml(item.category)} · ${escapeHtml(item.zone)} · ${dateLabel(item)} · Posted by ${escapeHtml(item.poster_name)}</div>
+            <p class="desc">${escapeHtml(item.description)}</p>
+            ${item.safe_dropoff ? `<span class="safe-dropoff-label">Safe drop-off · ${escapeHtml(item.dropoff_location)}</span>` : ''}
+            ${suggestionHtml}
+          </div>
+          <div class="item-actions">${button}</div>
+        </article>`;
+    }
+
+    async function loadStats() {
+      try {
+        const stats = await api('/api/stats');
+        document.getElementById('active-count').textContent = stats.active;
+        document.getElementById('returned-count').textContent = stats.returned;
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    async function loadItems() {
+      const requestId = ++feedRequest;
+      const params = new URLSearchParams({
+        search: document.getElementById('filter-search').value,
+        type: document.getElementById('filter-type').value,
+        category: document.getElementById('filter-category').value,
+        status: document.getElementById('filter-status').value,
+        zone: document.getElementById('filter-zone').value
+      });
+      try {
+        const [items, matches] = await Promise.all([
+          api(`/api/items?${params}`),
+          api('/api/items/matches')
+        ]);
+        if (requestId !== feedRequest) return;
+        const grid = document.getElementById('items-grid');
+        if (!items.length) {
+          grid.innerHTML = '<p style="color: var(--ink-muted);">No matching campus items found.</p>';
+          return;
+        }
+        grid.innerHTML = items.map((item) => {
+          const suggestions = item.type === 'LOST'
+            ? matches.filter((match) => match.lostItem.id === item.id)
+            : [];
+          return itemCard(item, suggestions);
+        }).join('');
+      } catch (error) {
+        document.getElementById('items-grid').innerHTML = `<p class="inline-error">${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    async function submitReport(e) {
+      e.preventDefault();
+      const payload = {
+        type: document.getElementById('rep-type').value,
+        title: document.getElementById('rep-title').value.trim(),
+        category: document.getElementById('rep-category').value,
+        zone: document.getElementById('rep-zone').value,
+        item_date: document.getElementById('rep-date').value,
+        item_time: document.getElementById('rep-time').value,
+        description: document.getElementById('rep-desc').value.trim(),
+        contact: document.getElementById('rep-contact').value.trim(),
+        secret_question: document.getElementById('rep-secret-q').value.trim(),
+        safe_dropoff: document.getElementById('rep-safe-dropoff').checked,
+        dropoff_location: document.getElementById('rep-dropoff-location').value.trim()
+      };
+      try {
+        const data = await api('/api/items', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        alert(`Report posted. Keep your reunion code for safe handover: ${data.reunion_code}`);
+        e.target.reset();
+        document.getElementById('rep-date').value = new Date().toISOString().slice(0, 10);
+        if (currentUser.identifier.includes('@')) {
+          document.getElementById('rep-contact').value = currentUser.identifier;
+        }
+        toggleSecretField();
+        toggleDropoffField();
+        await Promise.all([loadStats(), loadItems()]);
+        switchView('feed');
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function loadMatches() {
+      try {
+        const matches = await api('/api/items/matches');
+        const container = document.getElementById('matches-list');
+        if (!matches.length) {
+          container.innerHTML = '<div class="panel-box"><p style="color: var(--ink-muted);">No Lost &amp; Found matches detected yet. Matching uses the same category or campus zone.</p></div>';
+          return;
+        }
+        container.innerHTML = matches.map((match) => `
+          <div class="match-card">
+            <div>
+              <span class="badge badge-found">${match.score}% Match</span>
+              <h3 style="margin-top: 0.5rem;">Lost: "${escapeHtml(match.lostItem.title)}" ↔ Found: "${escapeHtml(match.foundItem.title)}"</h3>
+              <p class="meta" style="margin-bottom:0;">${escapeHtml(match.foundItem.zone)} · ${escapeHtml(match.foundItem.category)}</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openClaimById(${Number(match.foundItem.id)})">View found item</button>
+          </div>`).join('');
+      } catch (error) {
+        document.getElementById('matches-list').innerHTML = `<p class="inline-error">${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    async function openClaimById(itemId) {
+      try {
+        openClaimModal(await api(`/api/items/${itemId}`));
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function openClaimModal(item) {
+      activeItem = item;
+      activeClaimId = null;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-subtitle').textContent = `${item.zone} · ${item.category} · Posted by ${item.poster_name}`;
+      document.getElementById('secret-question-label').textContent = item.secret_question
+        ? `Secret verification question: ${item.secret_question}`
+        : 'Describe a detail that helps verify ownership:';
+      document.getElementById('claim-answer').value = '';
+      document.getElementById('claim-contact').value = currentUser.identifier.includes('@') ? currentUser.identifier : '';
+      document.getElementById('claim-spot').value = 'Main Library Helpdesk';
+      document.getElementById('claim-location').value = '';
+      toggleClaimLocation();
+      document.getElementById('chat-messages').innerHTML = '';
+      document.getElementById('chat-input').value = '';
+      document.getElementById('verify-step').style.display = 'block';
+      document.getElementById('chat-step').style.display = 'none';
+      document.getElementById('claim-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('claim-modal').style.display = 'none';
+    }
+
+    async function submitClaim() {
+      const answer_given = document.getElementById('claim-answer').value;
+      const handover_spot = document.getElementById('claim-spot').value;
+      const claimant_contact = document.getElementById('claim-contact').value.trim();
+      const handover_location = document.getElementById('claim-location').value.trim();
+      if (!answer_given.trim()) return alert('Answer the ownership verification question.');
+      if (!claimant_contact) return alert('Enter your contact email.');
+      if (handover_spot === 'Campus Security / Reception Desk' && !handover_location) {
+        return alert('Enter the exact Security / Reception desk location.');
+      }
+      try {
+        const data = await api(`/api/items/${activeItem.id}/claim`, {
+          method: 'POST',
+          body: JSON.stringify({ answer_given, claimant_contact, handover_spot, handover_location })
+        });
+        activeClaimId = data.claim.id;
+        document.getElementById('verify-step').style.display = 'none';
+        document.getElementById('chat-step').style.display = 'block';
+        document.getElementById('claim-status-hint').textContent = 'The poster will review your answer. Your email stays private until approval.';
+        await Promise.all([loadMessages(), loadStats(), loadItems()]);
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function loadMessages() {
+      if (!activeClaimId) return;
+      try {
+        const messages = await api(`/api/claims/${activeClaimId}/messages`);
+        const box = document.getElementById('chat-messages');
+        box.innerHTML = messages.map((message) => `
+          <div class="msg">
+            <strong>${escapeHtml(message.sender_name)}</strong>
+            ${escapeHtml(message.body)}
+          </div>`).join('');
+        box.scrollTop = box.scrollHeight;
+      } catch (error) {
+        document.getElementById('chat-messages').textContent = error.message;
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      if (!input.value.trim() || !activeClaimId) return;
+      try {
+        await api(`/api/claims/${activeClaimId}/messages`, {
+          method: 'POST',
+          body: JSON.stringify({ body: input.value })
+        });
+        input.value = '';
+        await loadMessages();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function loadMyPosts() {
+      try {
+        const items = await api('/api/my/items');
+        const container = document.getElementById('my-posts-grid');
+        if (!items.length) {
+          container.innerHTML = '<p class="meta">You have not posted any items yet.</p>';
+          return;
+        }
+        container.innerHTML = items.map((item) => `
+          <article class="item-card">
+            <div class="item-photo" aria-hidden="true">${item.type === 'FOUND' ? '🔎' : '🧭'}</div>
+            <div class="item-card-content">
+              <span class="badge ${item.type === 'FOUND' ? 'badge-found' : 'badge-lost'}">${item.type === 'FOUND' ? 'Found' : 'Lost'}</span>
+              <span class="badge badge-category">${escapeHtml(item.category)}</span>
+              <span class="badge ${statusClass(item.status)}">${escapeHtml(statusText(item.status))}</span>
+              <h3>${escapeHtml(item.title)}</h3>
+              <div class="meta">${escapeHtml(item.category)} · ${escapeHtml(item.zone)} · ${dateLabel(item)}</div>
+              <p class="desc">${escapeHtml(item.description)}</p>
+              ${item.safe_dropoff ? `<span class="safe-dropoff-label">Security / Reception · ${escapeHtml(item.dropoff_location)}</span>` : ''}
+            </div>
+            <div class="item-actions inline-actions">
+              ${item.claim_count ? `<button class="btn btn-primary btn-sm" data-title="${escapeHtml(item.title)}" onclick="openReviewModal(${Number(item.id)}, this.dataset.title)">${item.pending_claim_count ? 'Review claim' : 'View claims'}</button>` : ''}
+              ${item.status !== 'RESOLVED' ? `<button class="btn btn-outline btn-sm" onclick="markResolved(${Number(item.id)})">Mark resolved</button>` : ''}
+            </div>
+          </article>`).join('');
+      } catch (error) {
+        document.getElementById('my-posts-grid').innerHTML = `<p class="inline-error">${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    async function openReviewModal(itemId, title) {
+      document.getElementById('review-title').textContent = `Claims · ${title}`;
+      document.getElementById('review-claims-list').innerHTML = '<p class="meta">Loading claims…</p>';
+      document.getElementById('review-modal').style.display = 'flex';
+      try {
+        const claims = await api(`/api/items/${itemId}/claims`);
+        const container = document.getElementById('review-claims-list');
+        if (!claims.length) {
+          container.innerHTML = '<p class="meta">No claims have been submitted.</p>';
+          return;
+        }
+        container.innerHTML = claims.map((claim) => `
+          <article class="claim-card">
+            <span class="badge ${claim.status === 'PENDING' ? 'badge-pending' : claim.status === 'APPROVED' ? 'badge-found' : 'badge-resolved'}">${escapeHtml(claim.status)}</span>
+            <p><strong>${escapeHtml(claim.claimant_name)}</strong></p>
+            <p>Verification answer: ${escapeHtml(claim.answer_given)}</p>
+            <p>Safe handover: ${escapeHtml(claim.handover_spot)}${claim.handover_location ? ` · ${escapeHtml(claim.handover_location)}` : ''}</p>
+            ${claim.claimant_contact ? `<p>Contact: ${escapeHtml(claim.claimant_contact)}</p>` : ''}
+            ${claim.status === 'PENDING' ? `
+              <div class="inline-actions">
+                <button class="btn btn-primary btn-sm" onclick="decideClaim(${Number(claim.id)}, ${itemId}, 'APPROVE')">Approve &amp; Resolve</button>
+                <button class="btn btn-outline btn-sm" onclick="decideClaim(${Number(claim.id)}, ${itemId}, 'REJECT')">Reject</button>
+              </div>` : ''}
+          </article>`).join('');
+      } catch (error) {
+        document.getElementById('review-claims-list').innerHTML = `<p class="inline-error">${escapeHtml(error.message)}</p>`;
+      }
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').style.display = 'none';
+    }
+
+    async function decideClaim(claimId, itemId, action) {
+      try {
+        const result = await api(`/api/claims/${claimId}/decision`, {
+          method: 'POST',
+          body: JSON.stringify({ action })
+        });
+        alert(result.message);
+        await Promise.all([loadStats(), loadItems(), loadMyPosts(), loadMyClaims()]);
+        if (action === 'APPROVE') closeReviewModal();
+        else openReviewModal(itemId, document.getElementById('review-title').textContent.replace('Claims · ', ''));
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function markResolved(itemId) {
+      try {
+        const result = await api(`/api/items/${itemId}/resolve`, { method: 'POST' });
+        alert(result.message);
+        await Promise.all([loadStats(), loadItems(), loadMyPosts()]);
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function loadMyClaims() {
+      try {
+        const claims = await api('/api/my/claims');
+        const container = document.getElementById('my-claims-list');
+        if (!claims.length) {
+          container.innerHTML = '<p class="meta">You have not submitted any claims yet.</p>';
+          return;
+        }
+        container.innerHTML = claims.map((claim) => `
+          <article class="claim-card">
+            <span class="badge ${claim.status === 'PENDING' ? 'badge-pending' : claim.status === 'APPROVED' ? 'badge-found' : 'badge-resolved'}">${escapeHtml(claim.status)}</span>
+            <h3>${escapeHtml(claim.title)}</h3>
+            <p class="meta">${escapeHtml(claim.category)} · ${escapeHtml(claim.zone)}</p>
+            <p>Handover: ${escapeHtml(claim.handover_spot)}${claim.handover_location ? ` · ${escapeHtml(claim.handover_location)}` : ''}</p>
+            ${claim.status === 'APPROVED'
+              ? `<p>Poster contact: <a href="mailto:${escapeHtml(claim.poster_contact)}">${escapeHtml(claim.poster_contact)}</a></p>`
+              : `<p class="meta">${claim.status === 'PENDING' ? 'Waiting for the poster to review your answer.' : 'This claim was not approved.'}</p>`}
+          </article>`).join('');
+      } catch (error) {
+        document.getElementById('my-claims-list').innerHTML = `<p class="inline-error">${escapeHtml(error.message)}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>

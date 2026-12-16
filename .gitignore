@@ -1,0 +1,4 @@
+node_modules/
+foundit.db*
+.env
+npm-debug.log*
